@@ -1,0 +1,22 @@
+{
+  "role": "student",
+  "mode": "joint_t8",
+  "seed": 17,
+  "epochs": 28,
+  "batch": 48,
+  "size": 128,
+  "pretrained": "ImageNet-1K torchvision V1",
+  "optimizer": "AdamW",
+  "weight_decay": 0.01,
+  "backbone_lr": 0.0003,
+  "head_lr": 0.0015,
+  "min_lr_ratio": 0.07,
+  "warmup_epochs": 2,
+  "temperature": 8.0,
+  "alpha": 0.6,
+  "beta": 1.0,
+  "teacher_run": "teacher_s71",
+  "amp": true,
+  "validation_precision": "float32",
+  "device": "cuda"
+}

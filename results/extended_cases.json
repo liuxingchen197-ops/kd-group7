@@ -1,0 +1,188 @@
+[
+  {
+    "case": "both_distill_fix",
+    "labels": "english_setter",
+    "image_id": "english_setter_93",
+    "index": 6,
+    "total": 181,
+    "file": "both_distill_fix.png",
+    "low_file": null,
+    "predictions": [
+      {
+        "breed": "german_shorthaired",
+        "probability": 0.9717733263969421
+      },
+      {
+        "breed": "leonberger",
+        "probability": 0.6590999364852905
+      },
+      {
+        "breed": "english_setter",
+        "probability": 0.9066581726074219
+      },
+      {
+        "breed": "english_setter",
+        "probability": 0.9499492049217224
+      },
+      {
+        "breed": "chihuahua",
+        "probability": 0.7964676022529602
+      }
+    ]
+  },
+  {
+    "case": "logit_only_fix",
+    "labels": "miniature_pinscher",
+    "image_id": "miniature_pinscher_76",
+    "index": 39,
+    "total": 44,
+    "file": "logit_only_fix.png",
+    "low_file": null,
+    "predictions": [
+      {
+        "breed": "german_shorthaired",
+        "probability": 0.9649845957756042
+      },
+      {
+        "breed": "boxer",
+        "probability": 0.4173666834831238
+      },
+      {
+        "breed": "miniature_pinscher",
+        "probability": 0.9586859941482544
+      },
+      {
+        "breed": "boxer",
+        "probability": 0.36339959502220154
+      },
+      {
+        "breed": "miniature_pinscher",
+        "probability": 0.5078585743904114
+      }
+    ]
+  },
+  {
+    "case": "joint_only_fix",
+    "labels": "british_shorthair",
+    "image_id": "British_Shorthair_71",
+    "index": 294,
+    "total": 52,
+    "file": "joint_only_fix.png",
+    "low_file": null,
+    "predictions": [
+      {
+        "breed": "british_shorthair",
+        "probability": 0.9999735355377197
+      },
+      {
+        "breed": "russian_blue",
+        "probability": 0.8064820766448975
+      },
+      {
+        "breed": "bombay",
+        "probability": 0.5049821734428406
+      },
+      {
+        "breed": "british_shorthair",
+        "probability": 0.9601024389266968
+      },
+      {
+        "breed": "bombay",
+        "probability": 0.5900333523750305
+      }
+    ]
+  },
+  {
+    "case": "teacher_wrong_student_right",
+    "labels": "american_pit_bull_terrier",
+    "image_id": "american_pit_bull_terrier_58",
+    "index": 19,
+    "total": 241,
+    "file": "teacher_wrong_student_right.png",
+    "low_file": null,
+    "predictions": [
+      {
+        "breed": "staffordshire_bull_terrier",
+        "probability": 0.5749731063842773
+      },
+      {
+        "breed": "american_pit_bull_terrier",
+        "probability": 0.8007525205612183
+      },
+      {
+        "breed": "american_pit_bull_terrier",
+        "probability": 0.7821469902992249
+      },
+      {
+        "breed": "american_pit_bull_terrier",
+        "probability": 0.6489608287811279
+      },
+      {
+        "breed": "chihuahua",
+        "probability": 0.45737141370773315
+      }
+    ]
+  },
+  {
+    "case": "low32_failure",
+    "labels": "staffordshire_bull_terrier",
+    "image_id": "staffordshire_bull_terrier_30",
+    "index": 5,
+    "total": 1541,
+    "file": "low32_failure.png",
+    "low_file": "low32_failure_32.png",
+    "predictions": [
+      {
+        "breed": "staffordshire_bull_terrier",
+        "probability": 0.9846455454826355
+      },
+      {
+        "breed": "staffordshire_bull_terrier",
+        "probability": 0.9075883626937866
+      },
+      {
+        "breed": "staffordshire_bull_terrier",
+        "probability": 0.8786205649375916
+      },
+      {
+        "breed": "staffordshire_bull_terrier",
+        "probability": 0.9694394469261169
+      },
+      {
+        "breed": "american_pit_bull_terrier",
+        "probability": 0.5092639327049255
+      }
+    ]
+  },
+  {
+    "case": "low32_survives",
+    "labels": "pug",
+    "image_id": "pug_57",
+    "index": 1,
+    "total": 1278,
+    "file": "low32_survives.png",
+    "low_file": "low32_survives_32.png",
+    "predictions": [
+      {
+        "breed": "pug",
+        "probability": 0.9999980926513672
+      },
+      {
+        "breed": "pug",
+        "probability": 0.9999995231628418
+      },
+      {
+        "breed": "pug",
+        "probability": 0.9999995231628418
+      },
+      {
+        "breed": "pug",
+        "probability": 1.0
+      },
+      {
+        "breed": "pug",
+        "probability": 0.9993659853935242
+      }
+    ]
+  }
+]

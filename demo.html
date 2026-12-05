@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>猫狗品种识别 Demo</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f4f7fc;color:#172c45;font-family:Inter,'Microsoft YaHei',system-ui,sans-serif}
+main{margin:auto;max-width:1120px;padding:55px 28px} h1{font-size:clamp(28px,5vw,48px);line-height:1.1;letter-spacing:-.04em;margin:9px 0 14px}
+h2{font-size:18px;margin:0 0 13px} p{line-height:1.65;margin:0 0 12px}.tag{color:#176e5d;font-size:15px;font-weight:750}
+article{background:white;border:1px solid #dde7f2;border-radius:14px;box-shadow:0 12px 22px #213a5e0a;margin-top:24px;padding:23px}
+.controls,.choices{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.controls{margin-top:18px}
+button,select,input::file-selector-button{padding:8px 11px;border:1px solid #bbccd9;border-radius:5px;color:#18555d;background:#f5fafb;font:inherit;font-size:14px;cursor:pointer}
+button[aria-pressed=true]{color:white;background:#176e5d;border-color:#176e5d} :focus-visible{outline:3px solid #4d8fc2;outline-offset:2px}
+#status{margin-top:14px;color:#485a6d} #grid{display:grid;grid-template-columns:155px repeat(4,minmax(0,1fr));gap:13px;margin-top:20px}
+#grid[hidden]{display:none} figure{margin:0} #sample{width:140px;height:140px;object-fit:contain;border:1px solid #deebee;border-radius:6px}
+figcaption,.small{font-size:13px;color:#4a6077}.small{margin-top:15px} .model{padding:13px;background:#f4f7fc;border-radius:7px}
+.model ol{padding-left:22px;margin:0}.model li{padding:5px 0}.num{display:block;font-size:13px;color:#286861}
+@media(max-width:820px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}} @media(max-width:460px){main{padding:30px 14px}#grid{grid-template-columns:1fr}}
+</style></head><body><main>
+<div class="tag">新技术专题（1）第 7 组</div>
+<h1>猫狗品种识别</h1>
+<p>比较教师、普通学生、仅输出蒸馏与双蒸馏学生对同一张照片的前三个预测。</p>
+<article><h2>选择 Oxford-IIIT Pet 官方测试样本</h2><div class="choices" id="choices"></div>
+<div class="controls"><label for="up">本地图片</label><input id="up" type="file" accept="image/*">
+<label for="scenario">清晰度</label><select id="scenario"><option value="clean">原始输入（128×128）</option><option value="low64">降采样至 64×64</option><option value="low32">降采样至 32×32</option></select></div>
+<p id="status" role="status">选择样本或上传 5 MB 内的图片。</p>
+<div id="grid" hidden><figure><img id="sample" alt="模型输入图片"><figcaption>模型输入</figcaption></figure>
+<div class="model"><h2>教师 ResNet-18</h2><ol></ol></div>
+<div class="model"><h2>普通学生</h2><ol></ol></div>
+<div class="model"><h2>仅输出蒸馏</h2><ol></ol></div>
+<div class="model"><h2>双蒸馏学生</h2><ol></ol></div></div></article>
+<p class="small">系统在 37 个训练品种中给出预测。分数是模型的 softmax 概率。其他品种或陌生场景需要人工复核。</p>
+</main><script>
+const byId=id=>document.getElementById(id);
+const titles={all_correct:"原三模型正确",correction:"双蒸馏纠错",regression:"双蒸馏退化",all_wrong:"原三模型失败",
+              both_distill_fix:"两种蒸馏都纠错",logit_only_fix:"仅输出纠错",joint_only_fix:"仅双蒸馏纠错",
+              teacher_wrong_student_right:"教师错而双蒸馏对",low32_failure:"低清时误判",low32_survives:"低清时仍正确"};
+let active, version=0;
+async function predict(){
+  if(!active)return;
+  const id=++version, sample=active, scenario=byId("scenario").value;
+  byId("status").textContent="正在推理…"; byId("grid").hidden=true;
+  try{
+    const url=sample.file ? "/predict/"+scenario : "/predict-example/"+scenario+"/"+sample.case;
+    const response=await fetch(url,{method:"POST",body:sample.file||null});
+    const result=await response.json();
+    if(id!==version)return;
+    if(!response.ok)throw Error(result.error||"推理失败。");
+    byId("sample").src="data:image/png;base64,"+result.image;
+    Object.entries(result.predictions).forEach(([name, rows], i)=>{
+      const list=byId("grid").querySelectorAll("ol")[i];
+      list.replaceChildren(...rows.map(r=>{
+        const li=document.createElement("li"), prob=document.createElement("span");
+        prob.className="num"; prob.textContent=(100*r.prob).toFixed(1)+"%";
+        li.append(r.breed,prob); return li;
+      }));
+    });
+    byId("grid").hidden=false;
+    byId("status").textContent=sample.file?"本地图片":sample.id+"，真实品种为"+sample.label+"。";
+  }catch(err){if(id===version)byId("status").textContent=err.message}
+}
+function select(button){for(const child of byId("choices").children)child.setAttribute("aria-pressed",String(child===button))}
+byId("scenario").addEventListener("change",predict);
+byId("up").addEventListener("change",event=>{if(event.target.files.length){active={file:event.target.files[0]};select(null);predict()}});
+fetch("/examples").then(r=>r.json()).then(cases=>cases.forEach(sample=>{
+  const button=document.createElement("button");button.textContent=titles[sample.case];button.setAttribute("aria-pressed","false");
+  button.onclick=()=>{byId("up").value="";active=sample;select(button);predict()};byId("choices").append(button);
+})).catch(()=>{byId("status").textContent="案例载入失败，仍可选择本地图片。"});
+</script></body></html>

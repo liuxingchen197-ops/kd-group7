@@ -1,0 +1,116 @@
+{
+  "conditioned": [
+    {
+      "seed": 17,
+      "group": "teacher_correct",
+      "images": 2921,
+      "corrections": 180,
+      "regressions": 102,
+      "net": 78,
+      "change_points": 2.670318384115029
+    },
+    {
+      "seed": 17,
+      "group": "teacher_wrong",
+      "images": 748,
+      "corrections": 53,
+      "regressions": 92,
+      "net": -39,
+      "change_points": -5.213903743315508
+    },
+    {
+      "seed": 29,
+      "group": "teacher_correct",
+      "images": 2921,
+      "corrections": 183,
+      "regressions": 103,
+      "net": 80,
+      "change_points": 2.738788086271825
+    },
+    {
+      "seed": 29,
+      "group": "teacher_wrong",
+      "images": 748,
+      "corrections": 60,
+      "regressions": 73,
+      "net": -13,
+      "change_points": -1.7379679144385027
+    },
+    {
+      "seed": 43,
+      "group": "teacher_correct",
+      "images": 2921,
+      "corrections": 205,
+      "regressions": 96,
+      "net": 109,
+      "change_points": 3.731598767545361
+    },
+    {
+      "seed": 43,
+      "group": "teacher_wrong",
+      "images": 748,
+      "corrections": 50,
+      "regressions": 63,
+      "net": -13,
+      "change_points": -1.7379679144385027
+    }
+  ],
+  "prominent_confusions": [
+    {
+      "actual": "birman",
+      "predicted": "ragdoll",
+      "ce": 59,
+      "joint": 54,
+      "delta": -5
+    },
+    {
+      "actual": "ragdoll",
+      "predicted": "birman",
+      "ce": 37,
+      "joint": 52,
+      "delta": 15
+    },
+    {
+      "actual": "american_pit_bull_terrier",
+      "predicted": "staffordshire_bull_terrier",
+      "ce": 56,
+      "joint": 46,
+      "delta": -10
+    },
+    {
+      "actual": "american_pit_bull_terrier",
+      "predicted": "american_bulldog",
+      "ce": 33,
+      "joint": 44,
+      "delta": 11
+    },
+    {
+      "actual": "siamese",
+      "predicted": "birman",
+      "ce": 32,
+      "joint": 41,
+      "delta": 9
+    },
+    {
+      "actual": "chihuahua",
+      "predicted": "shiba_inu",
+      "ce": 28,
+      "joint": 41,
+      "delta": 13
+    },
+    {
+      "actual": "russian_blue",
+      "predicted": "british_shorthair",
+      "ce": 36,
+      "joint": 40,
+      "delta": 4
+    },
+    {
+      "actual": "ragdoll",
+      "predicted": "persian",
+      "ce": 28,
+      "joint": 38,
+      "delta": 10
+    }
+  ]
+}

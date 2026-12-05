@@ -1,0 +1,7 @@
+seed,group,images,corrections,regressions,net,change_points
+17,teacher_correct,2921,180,102,78,2.670318384115029
+17,teacher_wrong,748,53,92,-39,-5.213903743315508
+29,teacher_correct,2921,183,103,80,2.738788086271825
+29,teacher_wrong,748,60,73,-13,-1.7379679144385027
+43,teacher_correct,2921,205,96,109,3.731598767545361
+43,teacher_wrong,748,50,63,-13,-1.7379679144385027

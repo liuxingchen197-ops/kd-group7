@@ -1,0 +1,8 @@
+{
+  "verified": true,
+  "runs": 26,
+  "epochs": 984,
+  "prediction_arrays": 78,
+  "latency_measurements": 1500,
+  "extended_examples": 6
+}
